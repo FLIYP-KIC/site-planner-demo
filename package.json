@@ -1,0 +1,1 @@
+{"name":"cedar-ridge-site-planner","version":"1.0.0","private":true,"scripts":{"build":"esbuild scene3d.mjs --bundle --minify --format=iife --legal-comments=eof --outfile=scene3d.bundle.js","test":"node --test bids.test.cjs"},"dependencies":{"three":"0.187.0"},"devDependencies":{"esbuild":"0.28.2"}}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A fictional 3D subdivision and earthwork bid-leveling example."><title>Site Planner Demo | Brent Foley</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">◇</span> SITE PLANNER <span class="faint">/</span> PORTFOLIO</div><div class="badge"><span></span> FICTIONAL SITE</div></header>
+<main>
+ <div class="intro"><p class="eyebrow">01 / SITE CONTEXT &amp; ESTIMATE REVIEW</p><h1>Cedar Ridge <em>Subdivision</em></h1><p>Read the site, trace the scope, and compare two earthwork bids on equal terms.</p></div>
+ <div class="workspace">
+  <section class="card map" aria-labelledby="map-title">
+   <div class="bar"><div><p class="eyebrow">01 / SITE MODEL</p><h2 id="map-title">Terrain &amp; layout</h2></div><div class="view-buttons"><button id="street-view" class="square">Street view</button><button id="reset" class="square">Reset view</button></div></div>
+   <div class="scene" id="scene"><canvas id="view" aria-label="Interactive 3D terrain with fictional lots, access road and drainage"></canvas><span class="scene-note">01 <span> / </span> CONCEPT MODEL</span></div>
+   <div class="layers" aria-label="Visible layers">
+    <button class="toggle" data-layer="lots" aria-pressed="true"><i class="lot"></i>Lots</button>
+    <button class="toggle" data-layer="road" aria-pressed="true"><i class="road"></i>Access road</button>
+    <button class="toggle" data-layer="drain" aria-pressed="true"><i class="drain"></i>Drainage</button>
+    <button class="toggle" data-layer="homes" aria-pressed="true"><i class="home"></i>Homes</button><span class="tip">Drag to orbit <span class="desktop-tip"><b>·</b> Scroll to zoom</span></span>
+   </div>
+   <div class="selection"><label for="lot-select">Inspect lot</label><select id="lot-select" aria-describedby="lot-note"></select><span id="lot-note" role="status"></span></div>
+  </section>
+  <section class="card review" aria-labelledby="review-title">
+   <div class="bar"><div><p class="eyebrow">02 / BID LEVELING</p><h2 id="review-title">Earthwork package</h2></div><span class="trade">31 00 00</span></div>
+   <div class="bid-body">
+    <p class="muted">Compare bids with off-site soil hauling included in both scopes.</p>
+    <table><caption class="sr">Bid leveling comparison</caption><thead><tr><th scope="col">Item</th><th scope="col">Bid A</th><th scope="col">Bid B</th></tr></thead><tbody>
+    <tr><th scope="row">Submitted</th><td>$92,000</td><td>$104,000</td></tr>
+    <tr><th scope="row">Off-site hauling</th><td class="warn">Excluded</td><td class="good">Included</td></tr>
+    <tr><th scope="row">Allowance</th><td id="adjustment">+$15,000</td><td>—</td></tr>
+    <tr class="total"><th scope="row">Comparable</th><td id="total-a">$107,000</td><td>$104,000</td></tr>
+    </tbody></table>
+    <label for="allowance" class="eyebrow input-label">PROVISIONAL HAULING ALLOWANCE</label>
+    <div class="input"><span aria-hidden="true">$</span><input type="number" id="allowance" min="0" max="999999" step="1" value="15000"><button id="default" class="square">Reset</button></div>
+    <div id="verdict" class="verdict" role="status"></div>
+    <details open><summary>Check the mock source bids</summary><div class="source"><span>BID A / EXCLUSIONS §2</span><q>Off-site truck haul and disposal of excess soil excluded.</q><span>BID B / SCOPE §4</span><q>Includes loading, off-site hauling, and disposal of excess soil.</q></div></details>
+   </div>
+  </section>
+ </div>
+ <footer><span>Brent Foley <b>·</b> Preconstruction portfolio</span><span>Illustrative geometry and bids only. Not survey or estimating advice.</span></footer>
+</main><script src="scene3d.bundle.js" defer></script><script src="planner.js" defer></script><script src="bids.js" defer></script>
+</body></html>
